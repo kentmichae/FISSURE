@@ -1,0 +1,7 @@
+# Optional / heavy dependencies -- imported by only one file each in the
+# tree. Install only if that feature is used.
+#
+# tensorflow: 1 file. Do not install by default (~500 MB+).
+# yellowbrick: 1 file (ML model evaluation plots).
+tensorflow
+yellowbrick

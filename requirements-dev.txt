@@ -1,0 +1,4 @@
+# Development / documentation dependencies
+pytest
+sphinx-rtd-theme
+IPython
