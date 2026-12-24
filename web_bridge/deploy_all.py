@@ -3,7 +3,7 @@
 import subprocess, sys, signal, time, os
 from pathlib import Path
 
-FISSURE_DIR = Path("/home/nebulaone/spark-dev-workspace/FISSURE")
+FISSURE_DIR = Path(os.environ.get("FISSURE_DIR", Path(__file__).resolve().parent.parent))
 BRIDGE_DIR = FISSURE_DIR / "web_bridge"
 VENV_PY = FISSURE_DIR / "fissure-venv" / "bin" / "python"
 

@@ -13,7 +13,9 @@ import signal
 import time
 import os
 
-FISSURE_DIR = "/home/nebulaone/spark-dev-workspace/FISSURE"
+FISSURE_DIR = os.environ.get(
+    "FISSURE_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
 VENV = os.path.join(FISSURE_DIR, "fissure-venv")
 BRIDGE_DIR = os.path.join(FISSURE_DIR, "web_bridge")
 DISPLAY = ":99"
