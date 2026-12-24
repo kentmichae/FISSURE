@@ -10,10 +10,11 @@ import logging
 import os
 import sys
 import signal as sig
+from pathlib import Path
 
-# Add fissure to path
-sys.path.insert(0, "/home/nebulaone/spark-dev-workspace/FISSURE")
-sys.path.insert(0, "/home/nebulaone/spark-dev-workspace/FISSURE/fissure-venv/lib/python3.11/site-packages")
+# Add fissure to path (derived from this file's location)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import zmq
 import zmq.asyncio
@@ -240,6 +241,9 @@ def create_app():
     app = web.Application()
     app.router.add_get("/ws", websocket_handler)
     app.router.add_get("/stats", handle_stats)
+    # Serve the Web GUI (index.html) from this directory alongside /ws and
+    # /stats -- previously the UI was advertised on WS_PORT but had no route.
+    app.router.add_static("/", Path(__file__).resolve().parent, show_index=False)
     app.on_startup.append(start_zmq)
     app.on_shutdown.append(stop_zmq)
     return app
